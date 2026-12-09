@@ -1,15 +1,50 @@
-# 🍉 فال حافظ آنلاین
+# 🍉 Hafez Fortune
 
-صفحهٔ وب ساده برای فال‌گیری تصادفی از ۴۸۰ غزل حافظ (همراه با تعبیر).
-بدون سرور، بدون نصب، بدون هزینه.
+A simple and interactive Hafez fortune-telling website, created for Yalda Night.
 
-داده‌ها از پروژهٔ [Hafez-Fortune-Generator](https://github.com/ElnazTJ/Hafez-Fortune-Generator) (فایل `ghazal.json`) و منبع اصلی [HafezPoems](https://github.com/iamomiid/HafezPoems) گرفته شده است.
+Take a moment, open the Divan of Hafez, and discover a random poem along with its interpretation.
 
-## ساختار
+## ✨ Features
 
-```
-index.html      صفحهٔ اصلی
-fortunes.js     همهٔ ۴۸۰ فال (ساخته‌شده از ghazal.json)
-fonts/Mehr.ttf  فونت نستعلیق
-tools/          اسکریپت ساخت داده (فقط برای وقتی که فال‌ها را ویرایش کنید)
-```
+- Get a random Hafez poem with its interpretation.
+- Explore different fortunes without repeating them until all have been shown.
+- Save your fortune as an image.
+- Share your fortune on social media.
+- Responsive design for desktop and mobile devices.
+- Persian typography with a traditional Nastaliq font.
+
+## 📚 Data Sources
+
+The poem data is based on:
+
+- [Hafez-Fortune-Generator](https://github.com/ElnazTJ/Hafez-Fortune-Generator) — using its `ghazal.json` file.
+- [HafezPoems](https://github.com/iamomiid/HafezPoems) — the original source.
+
+## 🌐 Live Demo
+
+[Try Hafez Fortune](https://elnaztj.github.io/hafez-fal-web/)
+
+## 🛠️ Built With
+
+- HTML
+- CSS
+- JavaScript
+- HTML Canvas API
+
+## 🚀 Run Locally
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ElnazTJ/hafez-fal-web.git
+   ```
+
+2. Open the project folder.
+
+3. Open `index.html` in your browser.
+
+No additional installation is required.
+
+---
+
+Made with ❤️ for Yalda&#x20;
