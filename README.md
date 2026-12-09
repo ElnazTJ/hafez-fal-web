@@ -1,6 +1,6 @@
 # 🍉 Hafez Fortune
 
-A simple and interactive Hafez fortune-telling website, created for Yalda Night.
+A simple and interactive Hafez fortune-telling website, created for Yalda.
 
 Take a moment, open the Divan of Hafez, and discover a random poem along with its interpretation.
 
