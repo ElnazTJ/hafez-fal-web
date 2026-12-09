@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فال حافظ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="فال حافظ آنلاین؛ نیت کن و یک غزل از دیوان حافظ با تعبیرش بگیر.">
+<meta name="theme-color" content="#3a0a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍉%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Mehr";src:url("fonts/Mehr.ttf") format("truetype");font-display:swap}
+:root{
+  --bg1:#2a0610;--bg2:#5a0f22;--gold:#e8c46a;--gold-soft:#f6e3a8;
+  --card:#fff8ea;--ink:#3a1a12;--ink-soft:#6b4a3a;--accent:#9c1c33;
+  --poem:"Mehr","Noto Nastaliq Urdu","Vazirmatn",Tahoma,serif;
+  --ui:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--ui);color:var(--gold-soft);
+  background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg1) 70%) fixed;
+  display:flex;flex-direction:column;align-items:center;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.5;animation:tw 3s infinite ease-in-out}
+@keyframes tw{50%{opacity:.05;transform:scale(.6)}}
+main{position:relative;z-index:1;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:18px}
+header{text-align:center;margin-top:8px}
+.emoji{font-size:54px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}
+h1{font-family:var(--poem);font-weight:400;font-size:clamp(40px,10vw,60px);color:var(--gold);line-height:1.9}
+.sub{font-size:15px;opacity:.85;line-height:1.9}
+.btn{
+  font-family:var(--ui);font-size:18px;font-weight:700;cursor:pointer;border:0;border-radius:999px;
+  padding:14px 34px;color:#3a0a14;background:linear-gradient(180deg,#f7dc8c,#d9a93f);
+  box-shadow:0 6px 0 #9a7424,0 10px 24px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9a7424,0 4px 12px rgba(0,0,0,.35)}
+.btn:focus-visible,.small:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn[disabled]{opacity:.7;cursor:wait}
+.small{
+  font-family:var(--ui);font-size:14px;cursor:pointer;color:var(--gold-soft);background:rgba(255,255,255,.08);
+  border:1px solid rgba(232,196,106,.45);border-radius:999px;padding:9px 18px;
+}
+.small:hover{background:rgba(255,255,255,.16)}
+#book{display:none;font-size:80px;animation:shake .5s infinite}
+@keyframes shake{25%{transform:rotate(-8deg) scale(1.1)}75%{transform:rotate(8deg) scale(1.1)}}
+.card{
+  display:none;width:100%;background:var(--card);color:var(--ink);border-radius:20px;
+  padding:26px 18px 22px;box-shadow:0 14px 40px rgba(0,0,0,.45);
+  border:3px double #c9a24a;outline:6px solid rgba(255,248,234,.12);
+  animation:rise .7s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.tag{text-align:center;font-size:13px;color:var(--accent);margin-bottom:6px;letter-spacing:.5px}
+.poem{margin:6px 0 14px}
+.beyt{display:flex;justify-content:center;align-items:center;gap:clamp(14px,6vw,44px);text-align:center;padding:2px 0}
+.beyt span{flex:1;font-family:var(--poem);font-size:clamp(19px,4.6vw,25px);line-height:2.55}
+.beyt span:first-child{text-align:left}
+.beyt span:last-child{text-align:right}
+.beyt span{text-align:center!important}
+@media(max-width:430px){.beyt{flex-direction:column;gap:0;padding:6px 0;border-bottom:1px dashed #dcc48a}.beyt:last-child{border:0}}
+.divider{height:2px;margin:12px auto;width:60%;background:linear-gradient(90deg,transparent,#c9a24a,transparent)}
+.tabir h2{font-size:16px;color:var(--accent);margin-bottom:6px;text-align:center}
+.tabir p{font-size:16px;line-height:2.1;text-align:justify;color:var(--ink-soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.card .small{color:var(--accent);background:#fff;border-color:#d9bd7a}
+.card .small:hover{background:#fbeccb}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#111c;color:#fff;
+  padding:10px 20px;border-radius:999px;font-size:14px;transition:transform .3s;z-index:9}
+#toast.on{transform:translateX(-50%) translateY(0)}
+footer{position:relative;z-index:1;margin-top:26px;font-size:12px;opacity:.6;text-align:center;line-height:2}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<main>
+  <header>
+    <div class="emoji" aria-hidden="true">🍉</div>
+    <h1>فال حافظ</h1>
+    <p class="sub">یک لحظه چشمات رو ببند، نیتت رو توی دلت بگو<br>و بعد دکمه رو بزن</p>
+  </header>
+
+  <button class="btn" id="go" type="button">🔮 فال بگیر</button>
+  <div id="book" aria-hidden="true">📖</div>
+
+  <article class="card" id="card" aria-live="polite">
+    <div class="tag" id="tag"></div>
+    <div class="poem" id="poem"></div>
+    <div class="divider"></div>
+    <div class="tabir"><h2>تعبیر</h2><p id="tabir"></p></div>
+    <div class="actions">
+      <button class="small" id="again" type="button">🔁 یک فال دیگر</button>
+      <button class="small" id="copy" type="button">📋 کپی فال</button>
+      <button class="small" id="share" type="button" hidden>📤 ارسال برای دوستان</button>
+    </div>
+  </article>
+</main>
+<footer>
+  دیوان حافظ · ۴۸۰ غزل · شب یلدا مبارک<br>
+  فال برای سرگرمی است و تصمیم‌های زندگی را با آن نگیرید 🙂
+</footer>
+<div id="toast" role="status"></div>
+
+<script src="fortunes.js"></script>
+<script>
+(function(){
+  var F = window.FORTUNES || [];
+  var $ = function(id){return document.getElementById(id)};
+  var go=$('go'), book=$('book'), card=$('card'), current=null;
+
+  // ستاره‌های پس‌زمینه
+  var st=$('stars');
+  for(var i=0;i<40;i++){var s=document.createElement('i');
+    s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';st.appendChild(s);}
+
+  // دسته‌ی بُرخورده: تا همه‌ی فال‌ها نیایند، تکراری نمی‌آید
+  var deck=[];
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function next(){
+    if(!deck.length) deck=shuffle(F.map(function(_,i){return i}));
+    return F[deck.pop()];
+  }
+
+  function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+
+  function show(f){
+    current=f;
+    $('tag').textContent='غزل شمارهٔ '+fa(f.id);
+    var p=$('poem'); p.innerHTML='';
+    f.beyts.forEach(function(b){
+      var d=document.createElement('div'); d.className='beyt';
+      b.forEach(function(m){var s=document.createElement('span');s.textContent=m;d.appendChild(s)});
+      p.appendChild(d);
+    });
+    $('tabir').textContent=f.tabir;
+    card.style.display='block';
+    card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+    setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'start'})},60);
+  }
+
+  function draw(){
+    if(!F.length){toast('فایل فال‌ها پیدا نشد');return}
+    go.disabled=true; card.style.display='none'; book.style.display='block';
+    setTimeout(function(){
+      book.style.display='none'; go.disabled=false;
+      go.textContent='🔮 فال دیگر';
+      show(next());
+    },1400);
+  }
+
+  function asText(f){
+    return 'فال حافظ (غزل '+fa(f.id)+')\n\n'+
+      f.beyts.map(function(b){return b[0]+'   '+b[1]}).join('\n')+
+      '\n\nتعبیر: '+f.tabir;
+  }
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+
+  go.onclick=draw; $('again').onclick=draw;
+  $('copy').onclick=function(){
+    if(!current)return;
+    var t=asText(current);
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){toast('فال کپی شد ✅')},function(){toast('کپی نشد')});
+    }else{
+      var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+      try{document.execCommand('copy');toast('فال کپی شد ✅')}catch(e){toast('کپی نشد')}a.remove();
+    }
+  };
+  if(navigator.share){
+    $('share').hidden=false;
+    $('share').onclick=function(){if(current)navigator.share({title:'فال حافظ',text:asText(current)}).catch(function(){})};
+  }
+})();
+</script>
+</body>
+</html>
