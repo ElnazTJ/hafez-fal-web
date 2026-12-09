@@ -130,14 +130,20 @@ body.loading-state .sub{display:none}
 
 /* پنجرهٔ ذخیرهٔ عکس */
 #modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;
-  background:rgba(20,2,8,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(232,196,106,.16),transparent 60%),
+    radial-gradient(700px 500px at 0% 100%,rgba(156,28,51,.45),transparent 60%),
+    radial-gradient(ellipse at 50% 0%,var(--wine2),var(--wine) 75%)}
+#modal::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23e8c46a' stroke-width='0.9'><rect x='4' y='4' width='112' height='112' stroke-opacity='0.45'/><rect x='10' y='10' width='100' height='100' stroke-dasharray='3 3' stroke-opacity='0.35'/><path d='M60 18 C67 30, 74 36, 86 42 C92 50, 92 70, 86 78 C74 84, 67 90, 60 102 C53 90, 46 84, 34 78 C28 70, 28 50, 34 42 C46 36, 53 30, 60 18 Z' stroke-opacity='0.75'/><path d='M60 28 C65 37, 71 42, 79 47 C83 53, 83 67, 79 73 C71 78, 65 83, 60 92 C55 83, 49 78, 41 73 C37 67, 37 53, 41 47 C49 42, 55 37, 60 28 Z' stroke-opacity='0.5'/><circle cx='60' cy='60' r='11' stroke-opacity='0.7'/><circle cx='60' cy='60' r='4' fill='%23e8c46a' fill-opacity='0.35'/><path d='M60 44 C63 49, 63 53, 60 56 C57 53, 57 49, 60 44 Z' fill='%23e8c46a' fill-opacity='0.25'/><path d='M60 76 C63 71, 63 67, 60 64 C57 67, 57 71, 60 76 Z' fill='%23e8c46a' fill-opacity='0.25'/><path d='M44 60 C49 57, 53 57, 56 60 C53 63, 49 63, 44 60 Z' fill='%23e8c46a' fill-opacity='0.25'/><path d='M76 60 C71 57, 67 57, 64 60 C67 63, 71 63, 76 60 Z' fill='%23e8c46a' fill-opacity='0.25'/><path d='M10 10 Q28 12 30 30 Q12 28 10 10 Z' stroke-opacity='0.55'/><path d='M110 10 Q92 12 90 30 Q108 28 110 10 Z' stroke-opacity='0.55'/><path d='M10 110 Q28 108 30 90 Q12 92 10 110 Z' stroke-opacity='0.55'/><path d='M110 110 Q92 108 90 90 Q108 92 110 110 Z' stroke-opacity='0.55'/><path d='M60 4 V18 M60 102 V116 M4 60 H28 M92 60 H116' stroke-opacity='0.45'/></g></svg>");
+  background-size:120px 120px}
 #modal.on{display:flex}
-.m-box{width:100%;max-width:360px;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;animation:rise .4s ease}
+.m-box{position:relative;z-index:1;width:100%;max-width:360px;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;animation:rise .4s ease}
 .m-box img{max-width:100%;max-height:62vh;border-radius:14px;box-shadow:0 0 0 1px rgba(232,196,106,.5),0 16px 40px rgba(0,0,0,.6);-webkit-touch-callout:default;user-select:auto}
 .m-hint{font-size:14px;font-weight:300;text-align:center;line-height:1.9;color:#f3dcc0}
 .m-row{display:flex;gap:10px;flex-wrap:nowrap;justify-content:center;width:100%}
 .m-row{max-width:310px}
-.m-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:18px;width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;
+.m-close{z-index:2;position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:18px;width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;
   border:1.5px solid rgba(232,196,106,.6);background:rgba(42,6,16,.85);color:var(--gold2);box-shadow:0 6px 18px rgba(0,0,0,.45);
   transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease,filter .18s ease}
 .m-close svg{width:20px;height:20px}
@@ -299,6 +305,23 @@ var F = [{"id":1,"b":[["بی تو ای سرو روان با گل و گلشن چ�
       var im=new Image(); im.onload=function(){bgImg=im;res(im)}; im.onerror=rej; im.src=u;
     });
   }
+  var carpetTile=null;
+  function loadCarpet(){
+    return new Promise(function(res){
+      if(carpetTile) return res(carpetTile);
+      try{
+        var u=getComputedStyle(document.body,'::before').backgroundImage.replace(/^url\(["']?/,'').replace(/["']?\)$/,'');
+        var svg=decodeURIComponent(u.slice(u.indexOf(',')+1));
+        var im=new Image();
+        im.onload=function(){
+          var T=270, c=document.createElement('canvas'); c.width=T; c.height=T;
+          c.getContext('2d').drawImage(im,0,0,T,T); carpetTile=c; res(c);
+        };
+        im.onerror=function(){res(null)};
+        im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      }catch(e){res(null)}
+    });
+  }
   function words(el){
     var out=[], w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), n;
     while((n=w.nextNode())){
@@ -313,29 +336,19 @@ var F = [{"id":1,"b":[["بی تو ای سرو روان با گل و گلشن چ�
   function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 
   function makeImage(){
-    return Promise.all([loadBg(), document.fonts.load('20px Nastaliq','فال')]).then(function(a){
-      var im=a[0], W=1080, H=1920, cw=960, ch=cw*PH/PW, cx=(W-cw)/2, cy=(H-ch)/2, k=cw/PW;
+    return Promise.all([loadBg(), document.fonts.load('20px Nastaliq','فال'), loadCarpet()]).then(function(a){
+      var im=a[0], tile=a[2], W=1080, H=1920, cw=960, ch=cw*PH/PW, cx=(W-cw)/2, cy=(H-ch)/2, k=cw/PW;
       var c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
       // پس‌زمینهٔ استوری
       var g=x.createRadialGradient(W/2,0,100,W/2,H*0.35,H*0.95); g.addColorStop(0,'#5a0f22'); g.addColorStop(1,'#2a0610');
       x.fillStyle=g; x.fillRect(0,0,W,H);
-      // طرح فرش ظریف در پس‌زمینه استوری
-      x.save();
-      x.strokeStyle='rgba(232,196,106,.11)';
-      x.lineWidth=2;
-      var ts=180;
-      for(var gx=0;gx<W;gx+=ts){
-        for(var gy=0;gy<H;gy+=ts){
-          x.strokeRect(gx+8,gy+8,ts-16,ts-16);
-          x.beginPath();
-          x.arc(gx+ts/2,gy+ts/2,44,0,Math.PI*2);
-          x.stroke();
-          x.beginPath();
-          x.arc(gx+ts/2,gy+ts/2,16,0,Math.PI*2);
-          x.stroke();
-        }
-      }
-      x.restore();
+      // درخشش‌های پس‌زمینه، مثل خود سایت
+      var g2=x.createRadialGradient(W*0.85,-H*0.05,0,W*0.85,-H*0.05,H*0.34); g2.addColorStop(0,'rgba(232,196,106,.16)'); g2.addColorStop(1,'rgba(232,196,106,0)');
+      x.fillStyle=g2; x.fillRect(0,0,W,H);
+      var g3=x.createRadialGradient(0,H,0,0,H,H*0.38); g3.addColorStop(0,'rgba(156,28,51,.45)'); g3.addColorStop(1,'rgba(156,28,51,0)');
+      x.fillStyle=g3; x.fillRect(0,0,W,H);
+      // طرح فرش، همان طرح پس‌زمینهٔ سایت
+      if(tile){ x.save(); x.globalAlpha=.16; x.fillStyle=x.createPattern(tile,'repeat'); x.fillRect(0,0,W,H); x.restore(); }
 
       // کارت
       x.save(); x.shadowColor='rgba(0,0,0,.55)'; x.shadowBlur=60; x.shadowOffsetY=20; rr(x,cx,cy,cw,ch,26); x.fillStyle='#f6ead0'; x.fill(); x.restore();
