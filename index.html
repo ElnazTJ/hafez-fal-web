@@ -82,6 +82,7 @@ body.drawn .orn{margin-bottom:0}
 }
 
 /* در حال گشودن دیوان */
+body.loading-state .sub{display:none}
 #loading{display:none;flex-direction:column;align-items:center;gap:14px;padding:14px 0}
 .rings{position:relative;width:110px;height:110px;display:grid;place-items:center;font-size:44px}
 .rings i{position:absolute;inset:0;border:2px solid var(--gold);border-radius:50%;opacity:0;animation:ring 1.8s infinite}
@@ -256,10 +257,11 @@ var F = [{"id":1,"b":[["بی تو ای سرو روان با گل و گلشن چ�
 
   function draw(){
     go.style.display='none'; wrap.style.display='none'; actions.style.display='none'; loading.style.display='flex';
+    document.body.classList.add('loading-state');
     $('again').disabled=true;
     var ready = (document.fonts && document.fonts.load) ? document.fonts.load('12px Nastaliq','فال') : Promise.resolve();
     Promise.all([ready, new Promise(function(r){setTimeout(r,1400)})]).then(function(){
-      loading.style.display='none'; $('again').disabled=false;
+      loading.style.display='none'; document.body.classList.remove('loading-state'); $('again').disabled=false;
       show(next());
     });
   }
