@@ -47,4 +47,4 @@ No additional installation is required.
 
 ---
 
-Made with ❤️ for Yalda&#x20;
+Made with ❤️ for Yalda Night, on behalf of the Computer Science Student Association, Shahrekord University.
